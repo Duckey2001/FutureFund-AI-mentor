@@ -1,0 +1,188 @@
+@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Orbitron:wght@600;700;900&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "JetBrains Mono", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-heading: "Orbitron", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  
+  /* Dark navy-black background */
+  --color-background: #0a0a1a;
+  --color-surface: #14142a;
+  --color-surface-light: #1c1c3a;
+  
+  /* Primary neon colors */
+  --color-primary: #00f0ff;
+  --color-secondary: #ff00aa;
+  
+  /* Financial status colors */
+  --color-success: #00ff88;
+  --color-danger: #ff3355;
+  --color-gold: #ffd700;
+  
+  /* Text */
+  --color-foreground: #f0f0ff;
+  --color-muted: #8888aa;
+  
+  /* UI elements */
+  --color-border: #2a2a4a;
+  --color-accent: #00f0ff;
+  --color-destructive: #ff3355;
+  --color-ring: #00f0ff;
+}
+
+/* Animated background grid */
+.bg-dotgrid-glow {
+  background-color: #0a0a1a;
+  background-image:
+    radial-gradient(
+      circle at 50% 118%,
+      rgba(0, 240, 255, 0.15) 0%,
+      rgba(0, 240, 255, 0.08) 22%,
+      rgba(0, 240, 255, 0.04) 32%,
+      rgba(0, 240, 255, 0.02) 38%,
+      transparent 45%
+    ),
+    radial-gradient(rgba(0, 240, 255, 0.04) 1px, transparent 1px);
+  background-size:
+    100% 100%, 16px 16px;
+  background-position: center, center;
+}
+
+/* Glassmorphism card */
+.glass-card {
+  background: rgba(20, 20, 42, 0.7);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(0, 240, 255, 0.1);
+  border-radius: 12px;
+}
+
+/* Glow effect for text */
+.text-glow-cyan {
+  text-shadow: 0 0 10px rgba(0, 240, 255, 0.5), 0 0 20px rgba(0, 240, 255, 0.3);
+}
+
+.text-glow-magenta {
+  text-shadow: 0 0 10px rgba(255, 0, 170, 0.5), 0 0 20px rgba(255, 0, 170, 0.3);
+}
+
+/* Smooth transitions */
+* {
+  transition-property: background-color, border-color, color, fill, stroke, opacity, box-shadow, transform;
+  transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+  transition-duration: 200ms;
+}
+
+/* Scrollbar styling */
+.scrollbar-custom::-webkit-scrollbar {
+  width: 6px;
+}
+.scrollbar-custom::-webkit-scrollbar-track {
+  background: #0a0a1a;
+}
+.scrollbar-custom::-webkit-scrollbar-thumb {
+  background: #2a2a4a;
+  border-radius: 3px;
+}
+.scrollbar-custom::-webkit-scrollbar-thumb:hover {
+  background: #00f0ff;
+}
+
+* {
+  scrollbar-width: thin;
+  scrollbar-color: #2a2a4a #0a0a1a;
+}
+/* ════════════════════════════════════════════ */
+
+/* Ticker tape continuous scroll */
+@keyframes ticker-scroll {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-33.333%);
+  }
+}
+
+.ticker-scroll {
+  animation: ticker-scroll 40s linear infinite;
+}
+
+/* Toast slide-up animation */
+@keyframes slide-up {
+  0% {
+    opacity: 0;
+    transform: translateY(16px) scale(0.95);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.animate-slide-up {
+  animation: slide-up 0.3s ease-out;
+}
+
+/* Price flash animation */
+@keyframes flash-green {
+  0% {
+    box-shadow: 0 0 0 rgba(0, 255, 136, 0);
+  }
+  50% {
+    box-shadow: 0 0 20px rgba(0, 255, 136, 0.25), inset 0 0 15px rgba(0, 255, 136, 0.08);
+  }
+  100% {
+    box-shadow: 0 0 0 rgba(0, 255, 136, 0);
+  }
+}
+
+@keyframes flash-red {
+  0% {
+    box-shadow: 0 0 0 rgba(255, 51, 85, 0);
+  }
+  50% {
+    box-shadow: 0 0 20px rgba(255, 51, 85, 0.25), inset 0 0 15px rgba(255, 51, 85, 0.08);
+  }
+  100% {
+    box-shadow: 0 0 0 rgba(255, 51, 85, 0);
+  }
+}
+
+.flash-green {
+  animation: flash-green 0.6s ease-out;
+}
+
+.flash-red {
+  animation: flash-red 0.6s ease-out;
+}
+
+/* Price change number pulse */
+@keyframes number-pulse {
+  0% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.08);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+.animate-number-pulse {
+  animation: number-pulse 0.4s ease-out;
+}
+
+/* Respect reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+  .ticker-scroll {
+    animation: none !important;
+  }
+}

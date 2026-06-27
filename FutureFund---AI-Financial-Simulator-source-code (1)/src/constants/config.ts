@@ -1,0 +1,4 @@
+// Non-secret frontend configuration
+export const SUPABASE_URL = 'https://snjxivtinjrttqxslmkc.supabase.co';
+export const SUPABASE_ANON_KEY =
+  'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InNuanhpdnRpbmpydHRxeHNsbWtjIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODI1NDE2NzcsImV4cCI6MjA5ODExNzY3N30.LRyQJyDS4ye3QhyaSzGtdmjWo3mD2t24pBpT7CnhWe4';
